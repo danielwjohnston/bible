@@ -17,6 +17,10 @@
 | Appendix A rebuilt on the manuscript evidence, with a generated table of how all 18 translations read the major variants; Appendix C now Greek-first with BSB and WEB | `appendices/A`, `appendices/C`; `tools/make_parallels.py` |
 | Corrections found while re-verifying: K also adds θεόν in v. 4; L has the full doxology; ἀγάπαις/ἀπάταις differ by two letters; translation dates | see source ledger §10 |
 
+## Shared chapter with the Open Copyleft Bible (28 November 2026)
+
+Jude is now one chapter shared with the Open Copyleft Bible (`danielwjohnston/bible`, `nt/jude/01.md`): `open-copyleft-bible/jude-01.md`, printed in the book as Appendix H. It gives three registers translated from the SBLGNT, lexical and text-critical notes that report only the ten manuscripts checked in section A, the retained WEB Updated reference text the Bible project requires, and a full printing of every text Jude alludes to. `tools/make_ocb.py` generates the allusion panels from the same free sources as section L, writes Appendix H, and checks that the Bible copy is identical. The chapter is an AI-assisted draft. It does not join the eighteen translations of section A, and it takes no precedence over them.
+
 ## Completed
 
 | Phase | Item | Checkpoint |

@@ -20,7 +20,7 @@ ORDER = (
     ['14-afterword.md']
 )
 APPX = ['A-textual-variants.md', 'B-disputed-interpretations.md', 'C-jude-and-2-peter.md',
-        'D-glossary.md', 'E-scripture-index.md', 'F-subject-index.md']
+        'D-glossary.md', 'E-scripture-index.md', 'F-subject-index.md', 'H-open-copyleft-bible.md']
 
 META = """---
 title: "Jude, Unfolded"
@@ -69,6 +69,7 @@ def assemble():
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'make_parallels.py')], check=True)
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'make_texts.py')], check=True)
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'make_indexes.py')], check=True)
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'make_ocb.py')], check=True)
     sys.path.insert(0, HERE)
     import make_texts
     amap = make_texts.anchor_map()
