@@ -290,9 +290,10 @@ def section_a(v1, v2):
     return '\n'.join(lines)
 
 def replace_section_a(text, v1, v2):
-    m = re.search(r'^## A\. The Text\s*\n(.*?)(?=^## B\.)', text, flags=re.M | re.S)
+    m = re.search(r'^## A\. The Text[ \t]*\n\s*(.*?)(?=^## B\.)', text, flags=re.M | re.S)
     if not m: raise SystemExit('section A not found')
-    return text[:m.start(1)] + '\n' + section_a(v1, v2) + '\n' + text[m.end(1):]
+    # Exactly one blank line after the heading, so repeated builds do not add blank lines.
+    return text[:m.start()] + '## A. The Text\n\n' + section_a(v1, v2) + '\n' + text[m.end(1):]
 
 # ----------------------------------------------------------------------------
 # Section L: references
