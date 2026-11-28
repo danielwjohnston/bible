@@ -104,7 +104,11 @@ def entries():
         items = mt.parse_match(bk, nums)
         if not items or any(i[0] == 'RANGE' for i in items):
             raise SystemExit(f'Cannot parse reference: {bk} {nums}')
-        for code, ch, vs in items:
+        merged = {}
+        for code, ch, vs in items:   # one panel per chapter, e.g. 1 Enoch 10:4–6, 11–12
+            merged.setdefault((code, ch), set()).update(vs or ())
+        for (code, ch), vs in merged.items():
+            vs = tuple(sorted(vs)) or None
             body = mt.entry_body(code, ch, vs)
             if any('(text not available)' in line for line in body) or not ''.join(body).strip():
                 raise SystemExit(f'No text for {bk} {nums}')
@@ -179,19 +183,19 @@ def build_appendix(chapter, ents):
         body = re.sub(r'\n+---\s*$', '', body.strip()).strip()
         if name == SUPP:
             n += 1
-            out += [f'## H.{n} {name}', '', '<!-- BEGIN GENERATED ocb-allusions -->', '',
+            out += [f'## H.{n} {name}', '', '<!-- BEGIN GENERATED ocb_allusions -->', '',
                     'Every text Jude quotes or alludes to, printed in full. The sources are the same as in section L of each chapter.', '']
             for label, jude, why, lines in ents:
                 anchor = 'hl-apph-' + re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')
                 out += [f'### {label} {{#{anchor}}}', '', f'*{jude.capitalize()}: {why}.*', ''] + lines
-            out += ['<!-- END GENERATED ocb-allusions -->', '']
+            out += ['<!-- END GENERATED ocb_allusions -->', '']
             continue
         n += 1
         out += [f'## H.{n} {name}', '']
         if name.startswith('Reference Text'):
-            out += ['<!-- BEGIN GENERATED ocb-reference -->', '',
+            out += ['<!-- BEGIN GENERATED ocb_reference -->', '',
                     'The Open Copyleft Bible keeps its earlier public-domain base text beside every draft, so that readers can compare. Here it is the World English Bible Updated (eBible.org `engwebu`), which follows the Byzantine Majority Text.', '',
-                    ' '.join(l.strip() for l in body.splitlines() if l.strip()), '', '<!-- END GENERATED ocb-reference -->', '']
+                    ' '.join(l.strip() for l in body.splitlines() if l.strip()), '', '<!-- END GENERATED ocb_reference -->', '']
         elif re.match(r'\*\*1\*\*', body):
             out += [' '.join(l.strip() for l in body.splitlines() if l.strip()), '']
         else:
