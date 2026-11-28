@@ -8,9 +8,9 @@ GitHub Pages publishes the self-contained reader from `main`. Every push runs th
 
 ## Current Corpus Status
 
-The reader contains the complete published base: **84 book entries and 1,392 content records** (1,391 chapters plus the Sirach prologue). It now distinguishes six existing multi-register chapters, **152 AI-assisted translation drafts**, and 1,234 provisional public-domain records. Draft publication is not certification of linguistic review or protectable human authorship.
+The reader contains the complete published base: **84 book entries and 1,392 content records** (1,391 chapters plus the Sirach prologue). It now distinguishes six existing multi-register chapters, **153 AI-assisted translation drafts**, and 1,233 provisional public-domain records. Draft publication is not certification of linguistic review or protectable human authorship.
 
-The drafts cover Genesis 7–8, Exodus, Job, Matthew, Mark, and Luke. Their previous WEB Updated text remains available through **WEB Reference (PD)**, alongside the three draft registers. See the [translation/review workflow](docs/translation/README.md), [pinned batch registry](docs/translation/backfill.json), and [corpus provenance](docs/CORPUS_PROVENANCE.md). The full study taxonomy remains the long-term vision while original-language drafting and editorial review continue.
+The drafts cover Genesis 7–8, Exodus, Job, Matthew, Mark, Luke, and Jude. Jude is shared with the companion commentary *[Jude, Unfolded](https://github.com/danielwjohnston/the-word/tree/main/jude-unfolded)*: the same chapter file is its Appendix H, and that project generates the chapter's allusion panels from free sources, printed original language first. See [shared chapters](docs/translation/README.md#shared-chapter-jude). Their previous WEB Updated text remains available through **WEB Reference (PD)**, alongside the three draft registers. See the [translation/review workflow](docs/translation/README.md), [pinned batch registry](docs/translation/backfill.json), and [corpus provenance](docs/CORPUS_PROVENANCE.md). The full study taxonomy remains the long-term vision while original-language drafting and editorial review continue.
 
 ## Core Design
 
