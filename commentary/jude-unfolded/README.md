@@ -12,7 +12,7 @@ Everything in the book is free: every source is in the public domain or under CC
 - **`exports/`**: EPUB, DOCX, PDF, and HTML generated from `manuscript.md`.
 - **`chapters/`**: front matter, the 13 main chapters, and the afterword (the working sources of the manuscript).
 - **`appendices/`**: textual variants, disputed interpretations, the Jude–2 Peter parallels, glossary, indexes, licensing acknowledgments, and Appendix H, Jude in the Open Copyleft Bible.
-- **`open-copyleft-bible/jude-01.md`**: the Jude chapter shared with the [Open Copyleft Bible](https://github.com/danielwjohnston/bible). It gives Jude in three registers (Word-for-Word, Clear & Faithful, Everyday English), with lexical and text-critical notes and every alluded text printed in full. The same file is `nt/jude/01.md` in that repository and is printed here as Appendix H. It is one free translation among many: it is not added to the eighteen in section A, and it takes no precedence over them.
+- **[`../../nt/jude/01.md`](../../nt/jude/01.md)**: the Open Copyleft Bible's Jude chapter, in this same repository. It gives Jude in three registers (Word-for-Word, Clear & Faithful, Everyday English), with lexical and text-critical notes and every alluded text printed in full. It is printed here as Appendix H. It is one free translation among many: it is not added to the eighteen in section A, and it takes no precedence over them.
 - **`bibliography.md`**: every work used, all free and all consulted directly.
 
 ## How each chapter is built
@@ -48,7 +48,8 @@ python3 -I tools/audit.py              # coverage, quotation, footnote, and stru
 python3 -I tools/greek_audit.py        # every Greek form checked against SBLGNT, LXX, RP/TR, and Abbott-Smith
 python3 -I tools/build.py              # regenerate everything, assemble manuscript.md, export EPUB/DOCX/PDF/HTML
 python3 -I tools/lsv.py JUD1:1-2       # print verses exactly (for quoting)
-python3 -I tools/make_ocb.py --check ../../bible/nt/jude/01.md   # rebuild the shared chapter and Appendix H; confirm the Bible copy is identical
+python3 -I tools/make_ocb.py          # regenerate the allusion panels of ../../nt/jude/01.md and Appendix H
+(cd ../.. && python3 tools/register_draft.py nt/jude/01.md)   # re-check the chapter and record its new checksum
 ```
 
 `tools/build.py` needs `pandoc`. The PDF export uses the Chromium installed with Playwright.

@@ -39,10 +39,10 @@ def main():
         require(hashlib.sha256(reference.encode()).hexdigest() == item['reference_body_sha256'], 'Reference text changed: '+path)
         require('Public Domain' in item['reference_section'], 'Reference rights label missing: '+path)
         require(item['checks']['independent_semantic_review'] == 'pending', 'Review-state transition requires evidence and a release check: '+path)
-        if 'shared_with' in item:
-            # A chapter shared with another project must stay byte-identical to the copy recorded here.
+        if 'generated_by' in item:
+            # A chapter partly written by a generator must match the checksum recorded when it was last generated.
             digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
-            require(digest == item['shared_with']['file_sha256'], 'Shared chapter changed without updating its registry checksum: '+path)
+            require(digest == item['generated_by']['file_sha256'], 'Generated chapter changed without re-registering it (tools/register_draft.py): '+path)
         lines += len(item['numbered_verse_labels'])
     require(seen == {path for path, chapter in by_path.items() if chapter['status'] == 'translation-draft'}, 'Draft registry and corpus membership differ.')
     require(all(any(body.strip() for body in c['sections'].values()) for c in chapters), 'Empty content record.')

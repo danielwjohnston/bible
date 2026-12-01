@@ -12057,7 +12057,7 @@ Entries point to the chapters and appendices where each subject is discussed sub
 
 # Appendix H. Jude in the Open Copyleft Bible {.unnumbered}
 
-This appendix prints the whole of Jude as it appears in the Open Copyleft Bible (https://github.com/danielwjohnston/bible), a copyleft translation of the Bible made from the original languages in three registers. The two projects share this one chapter. The same file is `nt/jude/01.md` in the Open Copyleft Bible and `open-copyleft-bible/jude-01.md` here, and `tools/make_ocb.py` checks that the two are identical.
+This appendix prints the whole of Jude as it appears in the Open Copyleft Bible (https://github.com/danielwjohnston/bible), a copyleft translation of the Bible made from the original languages in three registers. This book is part of that repository, and the two share one chapter file: `nt/jude/01.md`. `tools/make_ocb.py` generates the chapter's allusion panels and prints the chapter here.
 
 The translation follows the project brief. It is made from the SBLGNT, and its notes on the text rest on the same ten manuscripts as section A of each chapter. Its notes and allusion panels use only free sources, and every text it alludes to is printed in full, original language first. It is **one free translation among many**. It is not a nineteenth translation added to section A, and it takes no precedence over the eighteen printed there. Like those translations, it is a witness to the meaning of the Greek, never a substitute for it. It is an AI-assisted draft: independent linguistic, scholarly-note, and human editorial reviews are pending.
 
@@ -12066,7 +12066,7 @@ The translation follows the project brief. It is made from the SBLGNT, and its n
 - Translation status: draft. AI-assisted text; independent linguistic, scholarly-note, and human editorial reviews are pending.
 - Reference basis: SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0. Source: https://github.com/Faithlife/SBLGNT (commit d7f35adca9ec410e1d1499c63b4dd989d76c8d4d, data/sblgnt/text/Jude.txt). Manuscript readings in the notes are those checked for Jude, Unfolded against INTF New Testament Virtual Manuscript Room transcriptions (CC BY 4.0).
 - Numbering: SBLGNT verse labels, Jude 1–25; the SBLGNT and the WEB reference have the same verse labels.
-- Shared text: this one chapter is kept identical in the Open Copyleft Bible (nt/jude/01.md) and in Jude, Unfolded (Appendix H). Every source it uses is public domain or licensed CC BY or CC BY-SA. It is one free translation among many and does not replace the Greek.
+- Shared text: this chapter is also printed as Appendix H of Jude, Unfolded (commentary/jude-unfolded), whose tools generate its allusion panels. Every source it uses is public domain or licensed CC BY or CC BY-SA. It is one free translation among many and does not replace the Greek.
 
 ## H.1 Word-for-Word
 

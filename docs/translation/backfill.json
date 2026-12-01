@@ -2,7 +2,7 @@
   "schema_version": 1,
   "batch": "2026-11-25-backfill-152",
   "status": "draft",
-  "scope": "150 AI-assisted translation drafts recovered from the stopped Antigravity run, followed by Genesis 7–8 drafted during Codex takeover and Jude drafted as a chapter shared with Jude, Unfolded. Human editorial authorship and independent linguistic review are not established by publication.",
+  "scope": "150 AI-assisted translation drafts recovered from the stopped Antigravity run, followed by Genesis 7–8 drafted during Codex takeover and Jude drafted as a chapter shared with Jude, Unfolded (commentary/jude-unfolded). Human editorial authorship and independent linguistic review are not established by publication.",
   "license_scope": "Existing CC BY-SA 4.0 project terms apply only to rights a contributor can license. Public-domain reference sections retain public-domain status; a draft label does not establish copyright in raw AI output.",
   "sources": {
     "ot-exodus": {
@@ -8096,11 +8096,13 @@
         "human_editorial_review": "pending"
       },
       "batch_id": "2026-11-28-jude-shared",
-      "shared_with": {
-        "repository": "https://github.com/danielwjohnston/the-word",
-        "path": "jude-unfolded/open-copyleft-bible/jude-01.md",
-        "generator": "jude-unfolded/tools/make_ocb.py",
-        "file_sha256": "bc81b74d64d954ef1ec582b082e2bd5b732a519a1ef29ec175815b228a2b4fb7"
+      "generated_by": {
+        "tool": "commentary/jude-unfolded/tools/make_ocb.py",
+        "sections": [
+          "Supplemental Texts & Allusions"
+        ],
+        "also_printed_as": "commentary/jude-unfolded/appendices/H-open-copyleft-bible.md",
+        "file_sha256": "e7be36adafa21ef3570fc9e0f66726d43b4e1e748622f611b2fb41b49cc7b7c4"
       }
     }
   ],
@@ -8118,7 +8120,7 @@
     {
       "id": "2026-11-28-jude-shared",
       "chapters": 1,
-      "origin": "Drafted from the pinned SBLGNT text as one chapter shared byte-identically with Jude, Unfolded (Appendix H), whose generator prints every alluded text from free sources."
+      "origin": "Drafted from the pinned SBLGNT text as one chapter shared with Jude, Unfolded (commentary/jude-unfolded, Appendix H), whose generator prints every alluded text from free sources."
     }
   ]
 }

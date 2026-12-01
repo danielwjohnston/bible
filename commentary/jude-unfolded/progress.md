@@ -19,7 +19,7 @@
 
 ## Shared chapter with the Open Copyleft Bible (28 November 2026)
 
-Jude is now one chapter shared with the Open Copyleft Bible (`danielwjohnston/bible`, `nt/jude/01.md`): `open-copyleft-bible/jude-01.md`, printed in the book as Appendix H. It gives three registers translated from the SBLGNT, lexical and text-critical notes that report only the ten manuscripts checked in section A, the retained WEB Updated reference text the Bible project requires, and a full printing of every text Jude alludes to. `tools/make_ocb.py` generates the allusion panels from the same free sources as section L, writes Appendix H, and checks that the Bible copy is identical. The chapter is an AI-assisted draft. It does not join the eighteen translations of section A, and it takes no precedence over them.
+Jude is now one chapter shared with the Open Copyleft Bible: `nt/jude/01.md` in the repository root, printed in the book as Appendix H. (On 1 December 2026 this book's repository, `danielwjohnston/the-word`, was merged into the Open Copyleft Bible repository as `commentary/`, so there is one file and no copy to keep in sync.) It gives three registers translated from the SBLGNT, lexical and text-critical notes that report only the ten manuscripts checked in section A, the retained WEB Updated reference text the Bible project requires, and a full printing of every text Jude alludes to. `tools/make_ocb.py` generates the allusion panels from the same free sources as section L, writes Appendix H, and `tools/register_draft.py` in the repository root re-checks the chapter and records its checksum. The chapter is an AI-assisted draft. It does not join the eighteen translations of section A, and it takes no precedence over them.
 
 ## Completed
 
