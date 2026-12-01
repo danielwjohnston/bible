@@ -480,6 +480,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     padding: 1px 4px;
     border: 1px solid var(--line);
   }
+  .verse-block.original-text p { font-size: 1.15rem; line-height: 1.9; }
+  .xrefs { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .xrefs summary { cursor: pointer; color: var(--warn); font-family: var(--mono); }
+  .xrefs p { font-size: 0.86rem; color: var(--ink-dim); margin: 6px 0; }
+  .xrefs a, .commentary-box a { color: var(--ink-bright); }
+  .commentary-box {
+    margin: 14px 0 18px;
+    padding: 10px 14px;
+    border: 1px solid var(--warn);
+    background: var(--bg-elev);
+  }
+  .commentary-box h3 { color: var(--warn); font-family: var(--mono); font-size: 0.95rem; margin-bottom: 4px; }
   .bottom-pager {
     margin-top: 28px;
     padding-top: 16px;
@@ -547,6 +559,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <button data-reg="Clear &amp; Faithful" class="active">Clear &amp; Faithful</button>
       <button data-reg="Everyday English">Everyday English</button>
       <button data-reg="Reference Text (WEB Updated, Public Domain)" data-reference="true" hidden>WEB Reference (PD)</button>
+      <button data-view="original" type="button" hidden>Original Language</button>
     </div>
     <div class="pager-buttons">
       <button id="prev-btn" type="button">&larr; Prev</button>
@@ -563,6 +576,36 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <script>
 const CHAPTERS = __CHAPTERS_JSON__;
 const REFERENCE_SECTION = 'Reference Text (WEB Updated, Public Domain)';
+const OSIS_TO_SLUG = __OSIS_JSON__;
+const PAGES_BASE = '__PAGES_BASE__';
+let viewOriginal = false;
+
+function xrefLink(ref) {
+  const m = ref.match(/^(\\S+) (\\d+)/);
+  if (!m || !(m[1] in OSIS_TO_SLUG)) return escapeHtml(ref);
+  const h = '#' + OSIS_TO_SLUG[m[1]] + '-' + m[2];
+  return (h in HASH_MAP) ? `<a href="${h}">${escapeHtml(ref)}</a>` : escapeHtml(ref);
+}
+
+function xrefsHtml(heading, body) {
+  const lines = String(body).split('\\n').filter(Boolean);
+  const rows = lines.map(line => {
+    const m = line.match(/^\\*\\*(\\w+)\\*\\* (.*)$/);
+    if (!m) return '';
+    return `<p><strong>${escapeHtml(m[1])}</strong> ` + m[2].split('; ').map(xrefLink).join('; ') + '</p>';
+  }).join('');
+  const count = lines.reduce((n, l) => n + l.split('; ').length, 0);
+  return `<details class="xrefs"><summary>${escapeHtml(heading)} · ${count}</summary>${rows}</details>`;
+}
+
+function commentaryHtml(list) {
+  return (list || []).map(c =>
+    `<div class="commentary-box"><h3>Book-length commentary</h3>` +
+    `<p><strong>${escapeHtml(c.title)}</strong>: ${escapeHtml(c.subtitle)}</p><p>` +
+    Object.entries(c.formats).map(([label, path]) =>
+      `<a href="${PAGES_BASE}${path}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`).join(' · ') +
+    `</p></div>`).join('');
+}
 const TESTAMENT_NAMES = {
   ot: 'Old Testament',
   nt: 'New Testament',
@@ -795,16 +838,24 @@ function render() {
   const hasReference = isDraft && Boolean(ch.sections[REFERENCE_SECTION]);
   if (isOrig && !ch.sections[currentReg]) currentReg = 'Clear & Faithful';
   const isReference = hasReference && currentReg === REFERENCE_SECTION;
-  document.querySelectorAll('#register-bar button').forEach(btn => {
+  const study = ch.study || null;
+  const hasOriginal = Boolean(study && study.original);
+  if (!hasOriginal) viewOriginal = false;
+  document.querySelectorAll('#register-bar button[data-reg]').forEach(btn => {
     btn.hidden = btn.dataset.reference === 'true' && !hasReference;
     btn.disabled = !isOrig;
-    btn.classList.toggle('active', isOrig && btn.dataset.reg === currentReg);
+    btn.classList.toggle('active', isOrig && !viewOriginal && btn.dataset.reg === currentReg);
     btn.onclick = () => {
       if (!isOrig) return;
       currentReg = btn.dataset.reg;
+      viewOriginal = false;
       render();
     };
   });
+  const origBtn = document.querySelector('#register-bar button[data-view="original"]');
+  origBtn.hidden = !hasOriginal;
+  origBtn.classList.toggle('active', viewOriginal);
+  origBtn.onclick = () => { viewOriginal = !viewOriginal; render(); };
 
   const atStart = currentIdx <= 0;
   const atEnd = currentIdx >= CHAPTERS.length - 1;
@@ -862,15 +913,32 @@ function render() {
     noticeHtml = '<div class="provisional-notice">Phase 1 interim base layer: unmodified Public Domain text from World English Bible Updated (<code>engwebu</code>). Register views, lexical notes, and allusions will unlock as this chapter is translated from original languages in Phase 2.</div>';
   }
 
+  let verseClass = 'verse-block';
+  let verseDir = '';
+  if (viewOriginal) {
+    headingSuffix = ' — ' + study.original_heading.replace(/^Original Text \\(/, '').replace(/\\)$/, '');
+    body = study.original;
+    noticeHtml = (study.notes || []).map(n => `<div class="provisional-notice">${formatInline(n)}</div>`).join('');
+    notesHtml = '';
+    verseClass += ' original-text';
+    if (/Hebrew/.test(study.original_heading)) verseDir = ' dir="rtl" lang="he"';
+    else verseDir = ' lang="grc"';
+  }
+  if (study && study.xrefs) notesHtml += xrefsHtml(study.xrefs_heading, study.xrefs);
+  noticeHtml += commentaryHtml(ch.commentary);
+  const shownBadge = viewOriginal
+    ? '<div class="status-badge pd">Original Language · Source Edition</div>'
+    : badgeHtml;
+
   document.title = ch.title + ' — Open Copyleft Bible';
   document.getElementById('content').innerHTML = `
     <div class="chapter-header">
       <h2>${escapeHtml(ch.title + headingSuffix)}</h2>
-      ${badgeHtml}
-      ${provHtml}
+      ${shownBadge}
+      ${viewOriginal ? '' : provHtml}
     </div>
     ${noticeHtml}
-    <div class="verse-block">${mdToHtml(body)}</div>
+    <div class="${verseClass}"${verseDir}>${mdToHtml(body)}</div>
     ${notesHtml}
   `;
 }
@@ -913,16 +981,70 @@ render();
 """
 
 
+# Book-length commentaries published beside the reader on GitHub Pages (see .github/workflows/pages.yml).
+PAGES_BASE = "https://danielwjohnston.github.io/bible/"
+COMMENTARIES: dict[tuple[str, str], list[dict]] = {
+    ("nt", "jude"): [{
+        "title": "Jude, Unfolded",
+        "subtitle": "An Exploration of Every Verse, Word, Image, and Meaning",
+        "source": "commentary/jude-unfolded/",
+        "formats": {
+            "Read online": "commentary/jude-unfolded/jude-unfolded.html",
+            "EPUB": "commentary/jude-unfolded/jude-unfolded.epub",
+            "PDF": "commentary/jude-unfolded/jude-unfolded.pdf",
+            "DOCX": "commentary/jude-unfolded/jude-unfolded.docx",
+        },
+    }],
+}
+
+# OSIS book codes used by the study layers' cross-references -> reader book slugs.
+OSIS_TO_SLUG: dict[str, str] = dict(zip(
+    ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song "
+     "Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal "
+     "Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas "
+     "1Pet 2Pet 1John 2John 3John Jude Rev").split(),
+    [slug for t in ("ot", "nt") for slug, _ in CANON_BOOKS[t]],
+))
+
+
+def attach_study(chapter: dict) -> None:
+    """Attach the generated study layer (study/<testament>/<book>/<chapter>.md), if any."""
+    path = ROOT / "study" / chapter["testament"] / chapter["book_slug"] / f"{chapter['stem']}.md"
+    if not path.exists():
+        return
+    parts = re.split(r"^##\s+(.+)$", path.read_text(encoding="utf-8"), flags=re.MULTILINE)
+    notes = [ln.strip()[1:-1] for ln in parts[0].splitlines()
+             if ln.strip().startswith("*") and ln.strip().endswith("*") and "Do not edit" not in ln]
+    study: dict = {"notes": notes}
+    for i in range(1, len(parts), 2):
+        name, body = parts[i].strip(), re.sub(r"\n+---\s*$", "", parts[i + 1].strip()).strip()
+        if name.startswith("Original Text"):
+            study["original_heading"] = name
+            study["original"] = body
+        elif name.startswith("Cross-References"):
+            study["xrefs_heading"] = name
+            study["xrefs"] = body
+    chapter["study"] = study
+
+
 def main() -> None:
     chapters = collect_chapters()
+    for ch in chapters:
+        attach_study(ch)
+        if (ch["testament"], ch["book_slug"]) in COMMENTARIES:
+            ch["commentary"] = COMMENTARIES[(ch["testament"], ch["book_slug"])]
     json_payload = json.dumps(chapters, ensure_ascii=False).replace("</", "<\\/")
-    out = HTML_TEMPLATE.replace("__CHAPTERS_JSON__", json_payload)
+    out = (HTML_TEMPLATE.replace("__CHAPTERS_JSON__", json_payload)
+           .replace("__OSIS_JSON__", json.dumps(OSIS_TO_SLUG))
+           .replace("__PAGES_BASE__", PAGES_BASE))
     out_path = DIST / "open-copyleft-bible.html"
     out_path.write_text(out, encoding="utf-8")
     orig = sum(1 for c in chapters if c["status"] == "original-cc-by-sa")
     drafts = sum(1 for c in chapters if c["status"] == "translation-draft")
     pd = sum(1 for c in chapters if c["status"] == "provisional-pd")
-    print(f"Built {out_path} ({len(chapters)} records: {orig} existing multi-register, {drafts} drafts, {pd} provisional-pd)")
+    study = sum(1 for c in chapters if "study" in c)
+    print(f"Built {out_path} ({len(chapters)} records: {orig} existing multi-register, {drafts} drafts, {pd} provisional-pd; "
+          f"{study} with study layers; {out_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

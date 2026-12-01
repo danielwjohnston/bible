@@ -1,0 +1,34 @@
+{
+  "_note": "Pinned inputs for tools/build_study.py. Commit-pinned sources are fixed in tools/register_draft.py; unversioned downloads are pinned here by SHA-256. A changed download stops the build until a person reviews it and reruns with --update-pins.",
+  "oshb-wlc": {
+    "upstream": "https://github.com/openscriptures/morphhb",
+    "commit": "db6c5c9b46b8f39346f10915ddb1a70dcd429901",
+    "files": "wlc/<Book>.xml, wlc/VerseMap.xml",
+    "license": "WLC base text: Public Domain; OSHB morphology/lemmas/VerseMap: CC BY 4.0",
+    "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb (based on the Westminster Leningrad Codex, Public Domain).",
+    "use": "Hebrew and Aramaic text of the Old Testament, with English/KJV verse numbering via VerseMap.xml. Cantillation marks, meteg, and paseq are removed; consonants, vowels, maqaf, and sof pasuq are kept."
+  },
+  "sblgnt": {
+    "upstream": "https://github.com/Faithlife/SBLGNT",
+    "commit": "d7f35adca9ec410e1d1499c63b4dd989d76c8d4d",
+    "files": "data/sblgnt/text/<Book>.txt",
+    "license": "CC BY 4.0",
+    "attribution": "SBL Greek New Testament (https://sblgnt.com), Copyright 2010 by the Society of Biblical Literature and Logos Bible Software, licensed under CC BY 4.0.",
+    "use": "Greek text of the New Testament; apparatus signs removed."
+  },
+  "brenton-greek": {
+    "url": "https://ebible.org/Scriptures/grcbrent_usfm.zip",
+    "sha256": "9de434f4922f85a475276e4754f6d114dee0f3bf5323d90dcd559a1f8286e9a4",
+    "license": "Public Domain",
+    "attribution": "Septuagint Greek as printed in Sir Lancelot C. L. Brenton's edition (1844, 1851), transcribed by eBible.org.",
+    "use": "Greek text of the Deuterocanon / Apocrypha, with Brenton's numbering."
+  },
+  "openbible-cross-references": {
+    "url": "https://a.openbible.info/data/cross-references.zip",
+    "sha256": "bae14b4b409c00551173115e44c0376611739849a74f3837517a7792ec7141d9",
+    "license": "CC BY (Creative Commons Attribution)",
+    "attribution": "Cross references from OpenBible.info (https://www.openbible.info/labs/cross-references/), licensed CC BY.",
+    "use": "Every cross-reference with at least one net vote, per verse, most-voted first. Covers the 66-book Protestant canon only.",
+    "file_header": "From Verse\tTo Verse\tVotes\t#www.openbible.info CC-BY 2026-11-30"
+  }
+}

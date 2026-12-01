@@ -87,7 +87,7 @@ def source_labels(rec, chapter):
     labels = set()
     for osis in re.findall(rb'<verse osisID="([^"]+)"', data):
         kjv = vmap.get(osis.decode(), osis.decode())
-        _, c, v = kjv.split('.')
+        _, c, v = kjv.split('!')[0].split('.')   # "!a"/"!b" marks half of a verse in VerseMap's partial entries
         if int(c) == chapter:
             labels.add(int(v))
     return sorted(labels)
@@ -135,6 +135,8 @@ def main():
                        'independent_semantic_review': 'pending', 'scholarly_note_review': 'pending',
                        'human_editorial_review': 'pending'},
             'batch_id': batch})
+        if 'Texts printed by tools/fill_allusions.py.' in ch['sections']['Supplemental Texts & Allusions']:
+            item.setdefault('generated_by', {'tool': 'tools/fill_allusions.py', 'sections': ['Supplemental Texts & Allusions']})
         if 'generated_by' in item:
             item['generated_by']['file_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
         if rel not in by_path:

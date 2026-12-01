@@ -1,0 +1,63 @@
+name: Re-verify sources and generated layers
+
+# Re-downloads every pinned source and regenerates everything derived from it: the study layers,
+# the drafts' verse-label checks, and Jude, Unfolded (texts, manuscript evidence, appendices,
+# Appendix H / nt/jude/01.md allusion panels). Fails if a source checksum changed, an audit
+# finds an issue, or a regenerated file differs from the committed one. It does not deploy, so
+# an upstream change never blocks publishing; it reports the change for a person to review.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # weekly, Monday 09:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "study/**"
+      - "docs/study/**"
+      - "docs/translation/backfill.json"
+      - "commentary/**"
+      - "nt/jude/01.md"
+      - ".github/workflows/sources.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Verify every draft against its pinned original-language source
+        run: |
+          python3 -c "import json; print('\n'.join(c['path'] for c in json.load(open('docs/translation/backfill.json'))['chapters']))" > /tmp/drafts.txt
+          xargs python3 tools/register_draft.py < /tmp/drafts.txt > /dev/null
+          git diff --exit-code -- docs/translation/backfill.json
+      - name: Regenerate the study layers from pinned sources
+        run: |
+          python3 tools/build_study.py
+          git diff --exit-code -- study docs/study
+      - name: Fetch the commentary's free sources
+        working-directory: commentary/jude-unfolded
+        run: bash tools/fetch_sources.sh
+      - name: Rebuild and audit Jude, Unfolded (without exports)
+        working-directory: commentary/jude-unfolded
+        run: |
+          python3 -I tools/build.py --no-export
+          python3 -I tools/audit.py
+          python3 -I tools/greek_audit.py
+      - name: Regenerated commentary and Jude chapter match the committed files
+        run: |
+          python3 tools/register_draft.py nt/jude/01.md
+          git diff --exit-code -- commentary nt/jude docs/translation/backfill.json

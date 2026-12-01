@@ -24,17 +24,25 @@ def main():
     if os.path.exists(OUT) and '--force' not in sys.argv:
         print('exists:', OUT); return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    res = {}
-    for sig, d in DOCS.items():
-        res[sig] = {}
-        for v in range(1, 26):
+    res = {sig: {str(v): 'ERROR not fetched' for v in range(1, 26)} for sig in DOCS}
+    # The server resets connections under load, so retry the failures in slower passes.
+    for attempt in range(8):
+        todo = [(s, v) for s, x in res.items() for v, t in x.items() if t.startswith('ERROR')]
+        if not todo:
+            break
+        print(f'pass {attempt + 1}: {len(todo)} transcriptions to fetch', flush=True)
+        for sig, v in todo:
             try:
-                res[sig][str(v)] = fetch(d, v)
+                res[sig][v] = fetch(DOCS[sig], int(v))
             except Exception as e:
-                res[sig][str(v)] = f'ERROR {e}'
-            time.sleep(0.2)
-        print(sig, flush=True)
+                res[sig][v] = f'ERROR {e}'
+            time.sleep(0.2 + attempt)
+        if attempt:
+            time.sleep(15)
     json.dump(res, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    left = [f'{s} v.{v}' for s, x in res.items() for v, t in x.items() if t.startswith('ERROR')]
+    if left:
+        sys.exit('Could not fetch: ' + ', '.join(left))
 
 if __name__ == '__main__':
     main()

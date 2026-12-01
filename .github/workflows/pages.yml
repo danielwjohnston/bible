@@ -31,7 +31,7 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - name: Check corpus and draft status
+      - name: Check corpus, draft status, and generated chapters
         run: |
           python3 tools/check_corpus.py
           python3 -m unittest discover -s tests -v
@@ -41,6 +41,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/bible-pages"
           cp dist/open-copyleft-bible.html "$RUNNER_TEMP/bible-pages/index.html"
+          mkdir -p "$RUNNER_TEMP/bible-pages/commentary/jude-unfolded"
+          cp commentary/jude-unfolded/exports/jude-unfolded.{html,epub,pdf,docx} "$RUNNER_TEMP/bible-pages/commentary/jude-unfolded/"
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload reader
