@@ -67,3 +67,14 @@ Translation proceeds canonically alongside platform work. Corpus expansion is no
 At each milestone publish: corpus revision/coverage; taxonomy baseline and denominator (currently 82 categories/4,588 category-list entries), source-fidelity status, requirements implemented and verified; prototype-derived capabilities delivered; accessibility tasks checked; rights/attribution status; privacy behavior; deferred entries and open decisions. The [coverage register](TAXONOMY_COVERAGE.md) assigns every category and entry by inheritance to milestones. Documentation coverage is complete against the supplied reconstruction; implemented and verified coverage require separate evidence. Do not label the whole taxonomy implemented from a handful of sample recipes.
 
 Use [DECISIONS.md](DECISIONS.md) to record choices that change scope or prerequisites. Assign dates and owners only when maintainers establish them. A later minimum viable release may be narrow, but must link to the continuing complete vision and state exactly what it supports.
+
+## Progress record
+
+- **2026-12-01:** `danielwjohnston/the-word` (*Jude, Unfolded*) merged into this repository with its history, under `commentary/`. Delivered toward M1 and M2:
+  - pinned, checksum-verified study layers for every record: original-language text for 1,375 records and 341,422 cross-references;
+  - an Original Language view and linked cross-references in the offline reader, with the commentary published beside it;
+  - a weekly source re-verification workflow;
+  - drafting tools that check every draft against its pinned source and print every alluded text in full;
+  - Genesis 9–11 drafted.
+
+  The order of further work is in the [translation plan](translation/PLAN.md).

@@ -8158,6 +8158,120 @@
         ],
         "file_sha256": "8ec43f5cb72b276dfd69db47ca132fd0de86c85ebbfc886fc5633e40940a36be"
       }
+    },
+    {
+      "path": "ot/genesis/10.md",
+      "status": "translation-draft",
+      "source_id": "ot-genesis",
+      "numbered_verse_labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "edition_omissions_against_web_reference": [],
+      "reference_section": "Reference Text (WEB Updated, Public Domain)",
+      "reference_body_sha256": "fa1a0bef6d5b439465f2d2cbfb0351362b0c0ddb7d9e5266910b4def0bf8f244",
+      "checks": {
+        "five_required_sections": "passed",
+        "three_register_identifiers": "matched pinned reference",
+        "independent_semantic_review": "pending",
+        "scholarly_note_review": "pending",
+        "human_editorial_review": "pending"
+      },
+      "batch_id": "2026-12-01-genesis-continuation",
+      "generated_by": {
+        "tool": "tools/fill_allusions.py",
+        "sections": [
+          "Supplemental Texts & Allusions"
+        ],
+        "file_sha256": "cc8e465980da2bf46c845580080d35494d4b04510660d8d29f0f157cc6eec734"
+      }
+    },
+    {
+      "path": "ot/genesis/11.md",
+      "status": "translation-draft",
+      "source_id": "ot-genesis",
+      "numbered_verse_labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "edition_omissions_against_web_reference": [],
+      "reference_section": "Reference Text (WEB Updated, Public Domain)",
+      "reference_body_sha256": "1b53708ec94019af25120fa5a7989d49309986e01118ad086e468432f047313b",
+      "checks": {
+        "five_required_sections": "passed",
+        "three_register_identifiers": "matched pinned reference",
+        "independent_semantic_review": "pending",
+        "scholarly_note_review": "pending",
+        "human_editorial_review": "pending"
+      },
+      "batch_id": "2026-12-01-genesis-continuation",
+      "generated_by": {
+        "tool": "tools/fill_allusions.py",
+        "sections": [
+          "Supplemental Texts & Allusions"
+        ],
+        "file_sha256": "5ad6472c907a16154e03747bfd558cc0c7a2693441d741d885fca8b2226d064c"
+      }
     }
   ],
   "batches": [
@@ -8178,7 +8292,7 @@
     },
     {
       "id": "2026-12-01-genesis-continuation",
-      "chapters": 1,
+      "chapters": 3,
       "origin": "Genesis 9 onward, drafted in canonical order from the pinned WLC Hebrew after the merger with Jude, Unfolded; every alluded text printed in full by tools/fill_allusions.py."
     }
   ]

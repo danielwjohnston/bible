@@ -4,13 +4,13 @@ A fresh, original-language translation of the Bible into English, released under
 
 **[Read the Bible online](https://danielwjohnston.github.io/bible/)**
 
-GitHub Pages publishes the self-contained reader from `main`. Every push runs the corpus checks, draft-status tests, and reader build before deployment; the same workflow can be rerun manually from [Actions](https://github.com/danielwjohnston/bible/actions/workflows/pages.yml). The published artifact contains only the built reader as `index.html`. No publishing branch is used. To read offline, save the page or use `dist/open-copyleft-bible.html` from this repository.
+GitHub Pages publishes the self-contained reader from `main`. Every push runs the corpus checks, draft-status tests, and reader build before deployment; the same workflow can be rerun manually from [Actions](https://github.com/danielwjohnston/bible/actions/workflows/pages.yml). The published site contains the built reader as `index.html` and the *Jude, Unfolded* commentary (HTML, EPUB, PDF, DOCX) under `commentary/jude-unfolded/`. No publishing branch is used. To read offline, save the page or use `dist/open-copyleft-bible.html` from this repository.
 
 ## Current Corpus Status
 
-The reader contains the complete published base: **84 book entries and 1,392 content records** (1,391 chapters plus the Sirach prologue). It now distinguishes six existing multi-register chapters, **153 AI-assisted translation drafts**, and 1,233 provisional public-domain records. Draft publication is not certification of linguistic review or protectable human authorship.
+The reader contains the complete published base: **84 book entries and 1,392 content records** (1,391 chapters plus the Sirach prologue). It now distinguishes six existing multi-register chapters, **156 AI-assisted translation drafts**, and 1,230 provisional public-domain records. Every record also has a generated [study layer](docs/study/README.md): the Hebrew, Aramaic, or Greek original (1,375 records) and 341,422 linked cross-references (all 66 books). In the reader, **Original Language** shows the source text of any chapter. Draft publication is not certification of linguistic review or protectable human authorship.
 
-The drafts cover Genesis 7–8, Exodus, Job, Matthew, Mark, Luke, and Jude. Jude is also printed as Appendix H of the book-length commentary *[Jude, Unfolded](commentary/jude-unfolded/README.md)*, which lives in this repository. The commentary's tools generate the chapter's allusion panels from free sources, original language first. See [the Jude chapter and the commentary](docs/translation/README.md#jude-and-jude-unfolded). Their previous WEB Updated text remains available through **WEB Reference (PD)**, alongside the three draft registers. See the [translation/review workflow](docs/translation/README.md), [pinned batch registry](docs/translation/backfill.json), and [corpus provenance](docs/CORPUS_PROVENANCE.md). The full study taxonomy remains the long-term vision while original-language drafting and editorial review continue.
+The drafts cover Genesis 7–11, Exodus, Job, Matthew, Mark, Luke, and Jude. Jude is also printed as Appendix H of the book-length commentary *[Jude, Unfolded](commentary/jude-unfolded/README.md)*, which lives in this repository. The commentary's tools generate the chapter's allusion panels from free sources, original language first. See [the Jude chapter and the commentary](docs/translation/README.md#jude-and-jude-unfolded). Their previous WEB Updated text remains available through **WEB Reference (PD)**, alongside the three draft registers. See the [translation/review workflow](docs/translation/README.md), [pinned batch registry](docs/translation/backfill.json), and [corpus provenance](docs/CORPUS_PROVENANCE.md). The full study taxonomy remains the long-term vision while original-language drafting and editorial review continue.
 
 ## Core Design
 
@@ -26,27 +26,39 @@ The drafts cover Genesis 7–8, Exodus, Job, Matthew, Mark, Luke, and Jude. Jude
 
 ## Source Texts
 
-- **Old Testament (Hebrew & Aramaic):** Westminster Leningrad Codex (WLC) / Open Scriptures Hebrew Bible (OSHB)
-- **New Testament (Koine Greek):** SBL Greek New Testament (SBLGNT) / Nestle 1904
+- **Old Testament (Hebrew & Aramaic):** Westminster Leningrad Codex (WLC), via the Open Scriptures Hebrew Bible (OSHB), pinned by commit.
+- **New Testament (Koine Greek):** SBL Greek New Testament (SBLGNT), pinned by commit. Nestle 1904 comparisons appear in some draft notes.
+- **Deuterocanon / Apocrypha (Greek):** Brenton's Septuagint (public domain), pinned by checksum, in the study layers.
+- **Cross-references:** OpenBible.info (CC BY), pinned by checksum.
+- **Commentary sources:** eighteen free English translations, ten early manuscripts (INTF NTVMR transcriptions, CC BY 4.0), public-domain commentaries, and Charles's 1 Enoch. See the [*Jude, Unfolded* source ledger](commentary/jude-unfolded/research/source-ledger.md).
+
+The [translation plan](docs/translation/PLAN.md) gives the order of work and the standard every drafted chapter must meet.
 
 ## Repository Structure
 
 ```text
 bible/
-├── LICENSE                      # CC BY-SA 4.0
-├── README.md                    # Project overview
-├── CONTRIBUTING.md              # Translation & formatting guidelines
-├── build_reader.py              # Single-file offline HTML reader builder
-├── dist/
-│   └── open-copyleft-bible.html # Offline Bauhaus reader
-├── ot/                          # Old Testament (Genesis–Malachi)
-│   └── genesis/
-│       ├── 01.md
-│       ├── 02.md
-│       ├── 03.md
-│       └── 04.md
-└── nt/                          # New Testament (Matthew–Revelation)
+├── LICENSE, README.md, CONTRIBUTING.md
+├── build_reader.py              # single-file offline reader builder (translation + study layers + commentary links)
+├── dist/open-copyleft-bible.html
+├── ot/ nt/ apocrypha/           # one Markdown file per chapter (drafts, multi-register, or WEB base)
+├── study/                       # generated: original-language text and cross-references for every record
+├── commentary/
+│   └── jude-unfolded/           # Jude, Unfolded: chapters, appendices, research, tools, manuscript, exports
+├── tools/
+│   ├── check_corpus.py          # corpus, registry, and reference-text integrity
+│   ├── register_draft.py        # verify a draft against its pinned source and record it
+│   ├── new_draft.py             # promote a base chapter to a draft, keeping the WEB reference
+│   ├── fill_allusions.py        # print every alluded text in full, original language first
+│   └── build_study.py           # regenerate the study layers from pinned sources
+├── tests/
+├── docs/                        # vision, taxonomy, requirements, roadmap, translation plan, study layers, provenance
+└── .github/workflows/
+    ├── pages.yml                # checks, build, publish reader + commentary to GitHub Pages
+    └── sources.yml              # weekly re-verification of every pinned source and generated layer
 ```
+
+`danielwjohnston/the-word`, which held *Jude, Unfolded*, was merged here with its full history on 1 December 2026.
 
 ## Long-Term Scripture Study Vision
 

@@ -25,7 +25,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'commentary/jude-unfolded/tools'))
 import make_texts as mt  # noqa: E402
+import sources  # noqa: E402
 from make_ocb import flat  # noqa: E402  (reader-format rendering of a passage)
+sys.path.insert(0, str(ROOT / 'tools'))
+import register_draft as rd  # noqa: E402
+
+# The commentary's Hebrew lookup covers only the books it cites and a short list of numbering
+# differences. For any chapter, use all 39 books from the pinned WLC and OSHB VerseMap.xml.
+USFM_TO_OSIS = dict(zip(
+    'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN '
+    'HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL'.split(), rd.OT_FILES.values()))
+
+
+def _use_pinned_wlc():
+    sources.WLC.update(USFM_TO_OSIS)
+    for osis in USFM_TO_OSIS.values():   # put the pinned WLC books where the commentary's reader looks
+        target = Path(sources.C) / 'wlc' / f'{osis}.xml'
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(rd.fetch(rd.OSHB['upstream'], rd.OSHB['commit'], f'wlc/{osis}.xml'))
+    vmap = rd.fetch(rd.OSHB['upstream'], rd.OSHB['commit'], 'wlc/VerseMap.xml')
+    eng_to_heb = {}
+    for wlc, kjv in re.findall(rb'<verse wlc="([^"]+)" kjv="([^"]+)"', vmap):
+        eng_to_heb.setdefault(kjv.decode().split('!')[0], wlc.decode().split('!')[0])
+
+    def heb_ref(code, ch, v):
+        mapped = eng_to_heb.get(f'{USFM_TO_OSIS.get(code, code)}.{ch}.{v}')
+        if not mapped:
+            return ch, v
+        _, c, vv = mapped.split('.')
+        return int(c), int(vv)
+    sources.heb_ref = heb_ref
+
+
+_use_pinned_wlc()
 
 SECTION = 'Supplemental Texts & Allusions'
 MARKER = ('Every text listed is printed in full, original language first: Hebrew or Aramaic from the Westminster '
